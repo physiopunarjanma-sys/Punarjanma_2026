@@ -285,7 +285,7 @@ nav.main-nav{display:flex;align-items:center;gap:34px}
 
 /* ---------- booking ---------- */
 .booking{background:var(--light2)}
-.book-card{background:#fff;border-radius:26px;box-shadow:var(--shadow);max-width:920px;margin:0 auto;padding:48px 46px;position:relative;overflow:hidden}
+.book-card{background:#fff;border-radius:26px;box-shadow:var(--shadow);max-width:1200px;margin:0 auto;padding:48px 46px;position:relative;overflow:hidden}
 .book-card h2{font-size:clamp(26px,3vw,36px);text-align:center;margin-bottom:8px}
 .book-card .book-sub{text-align:center;font-size:14px;max-width:560px;margin:0 auto 34px}
 .bk-step{display:none}
@@ -325,11 +325,11 @@ nav.main-nav{display:flex;align-items:center;gap:34px}
 .date-tile .w{font-size:11.5px;color:var(--body);display:block}
 .date-tile .a{font-size:10px;color:#8fb7cd;display:block;margin-top:3px}
 .date-tile.sel .d,.date-tile.sel .w,.date-tile.sel .a{color:#fff}
-.slot-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
-.slot-card{border:1.5px solid var(--line);border-radius:14px;padding:16px 26px;cursor:pointer;transition:.25s;background:#fff;text-align:center}
+.slot-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:6px}
+.slot-card{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:16px 10px;cursor:pointer;transition:.25s;background:#fff;text-align:center}
 .slot-card:hover{border-color:var(--accent);transform:translateY(-4px)}
 .slot-card.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(27,154,216,.18);background:#f2fafe}
-.slot-card h5{font-size:14.5px;margin:0 0 2px}
+.slot-card h5{font-size:14.5px;line-height:1.35;margin:0 0 2px}
 .slot-card span{font-size:12px}
 .bk-form .form-control,.bk-form .form-select{border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;font-family:'Poppins',sans-serif;color:var(--ink)}
 .bk-form .form-control:focus,.bk-form .form-select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(27,154,216,.12)}
@@ -349,6 +349,16 @@ nav.main-nav{display:flex;align-items:center;gap:34px}
   .book-card{padding:34px 22px}
   .mode-pick{grid-template-columns:1fr}
   .date-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:600px){
+  .slot-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .slot-card{padding:12px 5px}
+  .slot-card h5{font-size:clamp(11px,3.2vw,12.5px)}
+}
+@media(max-width:360px){
+  .slot-row{grid-template-columns:1fr}
+  .slot-card{padding:14px 10px}
+  .slot-card h5{font-size:13px}
 }
 
 /* ---------- footer ---------- */
@@ -391,6 +401,8 @@ footer{background:var(--navy);color:#a9c2d1;padding:70px 0 0}
 @media(max-width:900px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){section{padding:58px 0}.container-x{padding-right:16px;padding-left:16px}.logo{font-size:15px;gap:6px}.logo svg{width:32px;height:32px}.nav-wrap{height:72px;gap:6px}.nav-cta{gap:6px}.nav-cta .btn-main{padding:5px}.nav-cta .btn-main .circ{width:30px;height:30px;min-width:30px}.burger{width:40px;height:40px;flex-shrink:0}.hero{padding:48px 0 62px}.hero h1{font-size:clamp(34px,10vw,46px)}.hero-right .hero-img{border-radius:18px}.about-grid{min-width:0}.about-imgs{max-width:100%;min-width:0}.check-grid{grid-template-columns:1fr}.book-card{padding:28px 16px;border-radius:20px}.bk-top{align-items:flex-start;flex-wrap:wrap}.bk-crumb{order:3;width:100%;justify-content:flex-start}.date-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.phone-wrap{flex-direction:column}.phone-wrap .form-select{max-width:none}.blog-grid,.gallery-grid,.mode-cards{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr}.contact-card{padding:22px 18px}.float-cta{right:14px;bottom:14px}.float-cta .chat-fab{width:52px;height:52px}}
 @media(max-width:340px){.logo{font-size:13px;gap:4px}.logo svg{width:28px;height:28px}.nav-cta .btn-main .circ{width:26px;height:26px;min-width:26px}.burger{width:36px;height:36px}}
+@media(max-width:1100px){nav.main-nav{max-height:calc(100vh - 84px);overflow-y:auto;overscroll-behavior:contain}nav.main-nav>.has-drop{width:100%}nav.main-nav .has-drop .drop-menu,nav.main-nav .has-drop.open .drop-menu,nav.main-nav .has-drop:hover .drop-menu{width:100%;max-width:100%;box-sizing:border-box;transform:none}}
+@media(max-width:600px){body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}.float-cta.mobile-actions{left:0;right:0;bottom:0;display:block;gap:0}.float-cta.mobile-actions .chat-fab{display:none}.mobile-cta-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:66px;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--navy3);box-shadow:0 -8px 24px rgba(13,46,66,.18)}.mobile-cta-item{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 4px;color:#fff;text-align:center;text-decoration:none;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:.5px;line-height:1.2}.mobile-cta-item+.mobile-cta-item{border-left:1px solid rgba(255,255,255,.12)}.mobile-cta-item svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mobile-cta-book{background:var(--grad);font-size:12px}.mobile-cta-item:hover{color:#fff;background-color:var(--navy2)}.mobile-cta-book:hover{background:var(--blue2)}nav.main-nav{max-height:calc(100vh - 150px - env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -518,7 +530,7 @@ footer{background:var(--navy);color:#a9c2d1;padding:70px 0 0}
       <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
       <div>
         <h4>Opening Hours</h4>
-        <p>Mon to Sat 09:00AM to 9:00PM<br>Sun 9:00AM to 5:00PM</p>
+        <p>Monday to Sunday<br>07:00 AM to 09:00 PM</p>
       </div>
     </div>
     <div class="info-cta">
@@ -1134,11 +1146,12 @@ footer{background:var(--navy);color:#a9c2d1;padding:70px 0 0}
     }).join(' ');
     crumb.innerHTML=html;
   }
+  function requiresBranch(){return state.mode==='At Clinic'||state.mode==='On Video';}
   function updateNav(){
     prevBtn.disabled=(current<=1);
     var canNext=false;
     if(current===1)canNext=!!state.mode;
-    else if(current===2)canNext=!!state.service&&(state.mode!=='At Clinic'||!!state.branch);
+    else if(current===2)canNext=!!state.service&&(!requiresBranch()||!!state.branch);
     else if(current===3)canNext=!!state.date;
     else if(current===4)canNext=!!state.slot;
     else canNext=false;
@@ -1165,8 +1178,8 @@ footer{background:var(--navy);color:#a9c2d1;padding:70px 0 0}
       state.mode=card.getAttribute('data-mode');
       state.branch='';
       branchSelect.value='';
-      branchSelect.required=state.mode==='At Clinic';
-      branchField.hidden=state.mode!=='At Clinic';
+      branchSelect.required=requiresBranch();
+      branchField.hidden=!requiresBranch();
       crumbHTML();updateNav();
       goTo(2,1);
     });
@@ -1185,7 +1198,7 @@ footer{background:var(--navy);color:#a9c2d1;padding:70px 0 0}
       state.service=sel.value;
       serviceSels.forEach(function(s){s.value=sel.value;});
       crumbHTML();updateNav();
-      if(current===2&&state.service&&(state.mode!=='At Clinic'||state.branch)){setTimeout(function(){goTo(3,1);},450);}
+      if(current===2&&state.service&&(!requiresBranch()||state.branch)){setTimeout(function(){goTo(3,1);},450);}
     });
   });
 
@@ -1216,7 +1229,7 @@ footer{background:var(--navy);color:#a9c2d1;padding:70px 0 0}
     return (displayHour<10?'0':'')+displayHour+':00 '+suffix;
   }
   var slotRow=document.getElementById('slotRow');
-  for(var hour=9;hour<21;hour++){
+  for(var hour=7;hour<21;hour++){
     var start=formatHour(hour),end=formatHour(hour+1),slot=document.createElement('div');
     slot.className='slot-card';
     slot.setAttribute('data-slot',start+' - '+end);
@@ -1298,7 +1311,7 @@ footer{background:var(--navy);color:#a9c2d1;padding:70px 0 0}
   document.querySelectorAll('.js-book').forEach(function(btn){
     btn.addEventListener('click',function(){
       var mode=btn.getAttribute('data-mode');
-      if(mode){state.mode=mode;state.branch='';branchSelect.value='';branchSelect.required=mode==='At Clinic';branchField.hidden=mode!=='At Clinic';}
+      if(mode){state.mode=mode;state.branch='';branchSelect.value='';branchSelect.required=requiresBranch();branchField.hidden=!requiresBranch();}
       if(current>1&&!mode){/* keep progress */}
       else if(!mode&&current===1){/* stay */}
       crumbHTML();updateNav();
