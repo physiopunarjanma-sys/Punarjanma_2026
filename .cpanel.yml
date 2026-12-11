@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/cp -R index.html sitemap.xml .htaccess assets pages $HOME/public_html/
