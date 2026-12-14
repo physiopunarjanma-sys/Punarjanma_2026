@@ -1,0 +1,32 @@
+RewriteEngine On
+
+AddType image/webp .webp
+AddType image/png .png
+AddType image/svg+xml .svg
+
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.physiopunarjanma\.in$ [NC]
+RewriteRule ^ https://physiopunarjanma.in%{REQUEST_URI} [R=301,L,NE]
+
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:[?\s]) [NC]
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L,NE]
+
+RewriteRule ^about\.html$ /pages/about/ [R=301,L,NE]
+RewriteRule ^blog\.html$ /pages/blogs/ [R=301,L,NE]
+RewriteRule ^services\.html$ /pages/services/ [R=301,L,NE]
+RewriteRule ^treatments\.html$ /pages/services/treatments/ [R=301,L,NE]
+RewriteRule ^contact\.html$ /pages/clinics/contact/ [R=301,L,NE]
+RewriteRule ^gallery\.html$ /pages/clinics/gallery/ [R=301,L,NE]
+
+RewriteRule ^pages/(about|blogs|book-appointment|home-physio|online-physio|services)\.html$ /pages/$1/ [R=301,L,NE]
+RewriteRule ^pages/(clinic|contact|gallery)\.html$ /pages/clinics/$1/ [R=301,L,NE]
+RewriteRule ^pages/(neuro-rehab|ortho-rehab|rehabilitation|sports-rehab|treatments)\.html$ /pages/services/$1/ [R=301,L,NE]
+
+RewriteRule ^pages/(clinic|contact|gallery)/?$ /pages/clinics/$1/ [R=301,L,NE]
+RewriteRule ^pages/(neuro-rehab|ortho-rehab|rehabilitation|sports-rehab|treatments)/?$ /pages/services/$1/ [R=301,L,NE]
+
+RewriteRule ^pages/?$ / [R=301,L,NE]
+
+RewriteRule ^(about|blogs|book-appointment|home-physio|online-physio|services)/?$ /pages/$1/ [R=301,L,NE]
+RewriteRule ^(clinic|contact|gallery)/?$ /pages/clinics/$1/ [R=301,L,NE]
+RewriteRule ^(neuro-rehab|ortho-rehab|rehabilitation|sports-rehab|treatments)/?$ /pages/services/$1/ [R=301,L,NE]
