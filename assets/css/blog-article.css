@@ -12,3 +12,22 @@ body.blog-article-page{background:#fff}
 .article-faq{margin-top:24px}.article-faq details{border-bottom:1px solid var(--line);padding:0}.article-faq summary{cursor:pointer;list-style:none;padding:20px 42px 20px 0;color:var(--ink);font-weight:600;position:relative}.article-faq summary::-webkit-details-marker{display:none}.article-faq summary::after{content:'+';position:absolute;right:8px;top:16px;color:var(--accent);font-size:24px}.article-faq details[open] summary::after{content:'−'}.article-faq details p{padding:0 26px 20px 0;font-size:14.5px}.related-links{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}.related-links a{display:block;border:1px solid var(--line);border-radius:13px;padding:17px;text-decoration:none}.related-links a:hover{border-color:var(--accent);background:var(--light2)}
 @media(max-width:960px){.article-hero-grid{grid-template-columns:minmax(0,1fr);gap:32px}.article-shell{grid-template-columns:minmax(0,1fr);max-width:800px}.article-toc{position:static}.article-toc nav{columns:2}.article-hero-image{max-height:520px}}
 @media(max-width:600px){.article-hero{padding:32px 0 44px}.article-hero .container-x{width:100%;max-width:100vw;overflow:hidden}.article-hero-grid,.article-hero-grid>div,.article-hero-image{width:100%;max-width:calc(100vw - 32px)}.article-hero h1{width:100%;max-width:calc(100vw - 32px);font-size:36px;letter-spacing:-1px;white-space:normal;overflow-wrap:normal}.article-dek{max-width:calc(100vw - 32px);font-size:15px}.article-meta{max-width:calc(100vw - 32px)}.article-shell{padding:44px 16px 70px;gap:36px}.article-toc nav{columns:1}.article-content p{font-size:15px}.article-content h2{margin-top:46px}.visit-steps,.related-links{grid-template-columns:1fr}.exercise{grid-template-columns:1fr}.article-cta{padding:26px 22px}}
+.article-media {
+  margin: 32px 0;
+}
+
+.article-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.article-media figcaption {
+  margin-top: 10px;
+  color: #64736f;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
